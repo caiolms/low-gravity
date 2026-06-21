@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Low Gravity | Growth para quem mira a lua</title>
+<meta name="description" content="O marketing que separa quem sobe campanha de quem constrói empresa. Entre na lista do Low Gravity.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#F4F2ED;
+    --ink:#0E0E0E;
+    --muted:#6B6B6B;
+    --line:#E2DFD8;
+    --card:#FFFFFF;
+    --ring:#0E0E0E;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:'Inter',sans-serif;
+    -webkit-font-smoothing:antialiased;
+    display:flex;
+    flex-direction:column;
+    min-height:100vh;
+  }
+
+  /* faint structural guides like the reference */
+  .frame{
+    position:fixed;inset:0;pointer-events:none;z-index:0;
+  }
+  .frame::before,.frame::after{
+    content:"";position:absolute;top:0;bottom:0;width:1px;background:var(--line);opacity:.7;
+  }
+  .frame::before{left:6vw}
+  .frame::after{right:6vw}
+
+  header{
+    position:relative;z-index:2;
+    display:flex;justify-content:center;align-items:center;
+    padding:28px 20px;
+    border-bottom:1px solid var(--line);
+  }
+  .brand{
+    display:flex;align-items:center;gap:10px;
+    font-family:'Space Grotesk',sans-serif;
+    font-weight:700;font-size:22px;letter-spacing:-.02em;
+  }
+  .brand .mark{
+    width:26px;height:26px;display:inline-block;
+  }
+
+  main{
+    position:relative;z-index:2;
+    flex:1;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    text-align:center;
+    padding:48px 24px;
+  }
+
+  .badge{
+    display:inline-block;
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:999px;
+    padding:8px 16px;
+    font-size:12px;font-weight:600;letter-spacing:.12em;
+    text-transform:uppercase;color:var(--ink);
+    box-shadow:0 1px 0 rgba(0,0,0,.03);
+    margin-bottom:30px;
+  }
+
+  h1{
+    font-family:'Space Grotesk',sans-serif;
+    font-weight:700;
+    font-size:clamp(40px,7vw,76px);
+    line-height:1.02;
+    letter-spacing:-.03em;
+    margin-bottom:8px;
+  }
+  .tagline{
+    font-family:'Space Grotesk',sans-serif;
+    font-weight:500;
+    font-size:clamp(17px,2.4vw,22px);
+    color:var(--ink);
+    margin-bottom:22px;
+  }
+  .sub{
+    max-width:560px;
+    color:var(--muted);
+    font-size:clamp(15px,2vw,18px);
+    line-height:1.5;
+    margin:0 auto 34px;
+  }
+
+  /* form */
+  .step{width:100%;max-width:520px;}
+  .hidden{display:none !important;}
+
+  form .row{
+    display:flex;gap:10px;justify-content:center;flex-wrap:wrap;
+  }
+  input[type=email]{
+    flex:1;min-width:220px;
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:999px;
+    padding:15px 22px;
+    font-size:16px;font-family:inherit;color:var(--ink);
+    outline:none;transition:border-color .15s, box-shadow .15s;
+  }
+  input[type=email]:focus{border-color:var(--ring);box-shadow:0 0 0 3px rgba(14,14,14,.08)}
+  input::placeholder{color:#A6A29B}
+
+  .btn{
+    background:var(--ink);color:#fff;border:none;cursor:pointer;
+    border-radius:999px;padding:15px 26px;
+    font-size:16px;font-weight:600;font-family:inherit;
+    transition:transform .12s ease, opacity .15s;white-space:nowrap;
+  }
+  .btn:hover{transform:translateY(-1px)}
+  .btn:active{transform:translateY(0)}
+  .btn:disabled{opacity:.5;cursor:default;transform:none}
+
+  /* step 2 — qualification */
+  .q-title{
+    font-family:'Space Grotesk',sans-serif;font-weight:600;
+    font-size:20px;margin-bottom:6px;
+  }
+  .q-sub{color:var(--muted);font-size:15px;margin-bottom:22px}
+  .choices{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-bottom:22px}
+  .choice{
+    flex:1;min-width:200px;
+    background:var(--card);border:1.5px solid var(--line);
+    border-radius:16px;padding:20px 18px;cursor:pointer;
+    text-align:left;transition:border-color .15s, background .15s, transform .1s;
+  }
+  .choice:hover{border-color:#bdb9b0;transform:translateY(-1px)}
+  .choice.active{border-color:var(--ink);background:#fff}
+  .choice .ttl{font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:16px;margin-bottom:4px;display:flex;align-items:center;gap:8px}
+  .choice .dsc{color:var(--muted);font-size:13px;line-height:1.4}
+  .dot{width:16px;height:16px;border-radius:50%;border:1.5px solid #bdb9b0;flex:none;display:inline-grid;place-items:center}
+  .choice.active .dot{border-color:var(--ink)}
+  .choice.active .dot::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--ink)}
+
+  .back{
+    background:none;border:none;color:var(--muted);cursor:pointer;
+    font-family:inherit;font-size:14px;margin-top:16px;text-decoration:underline;
+  }
+  .err{color:#c0392b;font-size:13px;margin-top:12px;min-height:18px}
+
+  /* step 3 — thanks */
+  #thanks .rocket{font-size:44px;margin-bottom:18px;display:inline-block;animation:float 3s ease-in-out infinite}
+  @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+  #thanks h2{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:clamp(30px,5vw,44px);letter-spacing:-.02em;margin-bottom:14px}
+  #thanks p{max-width:480px;color:var(--muted);font-size:16px;line-height:1.55;margin:0 auto 28px}
+  .ig{display:inline-flex;align-items:center;gap:9px;background:var(--ink);color:#fff;text-decoration:none;border-radius:999px;padding:13px 24px;font-weight:600;font-size:15px;transition:transform .12s}
+  .ig:hover{transform:translateY(-1px)}
+
+  /* social proof footer */
+  .proof{
+    position:relative;z-index:2;
+    border-top:1px solid var(--line);
+    padding:22px 20px;
+    display:flex;align-items:center;justify-content:center;gap:12px;
+  }
+  .avatars{display:flex}
+  .avatars span{
+    width:30px;height:30px;border-radius:50%;border:2px solid var(--bg);
+    margin-left:-8px;background-size:cover;background-position:center;
+    display:grid;place-items:center;font-size:13px;font-weight:600;color:#fff;
+    font-family:'Space Grotesk',sans-serif;
+  }
+  .avatars span:first-child{margin-left:0}
+  .proof .txt{color:var(--muted);font-size:14px}
+
+  footer{
+    position:relative;z-index:2;
+    text-align:center;padding:20px;color:#A6A29B;font-size:13px;
+  }
+
+  @media (max-width:560px){
+    .frame::before{left:0}.frame::after{right:0}
+    input[type=email]{min-width:100%}
+    .btn{width:100%}
+    .choices{flex-direction:column}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none !important;transition:none !important}
+  }
+</style>
+</head>
+<body>
+<div class="frame"></div>
+
+<header>
+  <div class="brand">
+    <span>Whitelist</span>
+  </div>
+</header>
+
+<main>
+  <!-- STEP 1: email -->
+  <section class="step" id="step1">
+    <div class="badge">Em breve</div>
+    <h1>Low Gravity</h1>
+    <div class="tagline">Growth para quem mira a lua</div>
+    <p class="sub">O marketing que separa quem sobe campanha de quem constrói empresa. Para o profissional que quer subir de nível e para o dono de PME cansado de aprender só metade do jogo.</p>
+
+    <form id="emailForm" novalidate>
+      <div class="row">
+        <input type="email" id="email" placeholder="seu@email.com" autocomplete="email" required>
+        <button class="btn" type="submit">Entre na lista de espera</button>
+      </div>
+      <div class="err" id="emailErr"></div>
+    </form>
+  </section>
+
+  <!-- STEP 2: qualification -->
+  <section class="step hidden" id="step2">
+    <div class="q-title">Falta só uma coisa</div>
+    <div class="q-sub">Pra gente preparar o conteúdo certo pra você. Você é:</div>
+    <div class="choices">
+      <div class="choice" data-value="Dono de empresa" tabindex="0" role="button">
+        <div class="ttl"><span class="dot"></span> Dono de empresa</div>
+        <div class="dsc">Toco o marketing do meu próprio negócio (PME).</div>
+      </div>
+      <div class="choice" data-value="Profissional de marketing" tabindex="0" role="button">
+        <div class="ttl"><span class="dot"></span> Profissional de marketing</div>
+        <div class="dsc">Trabalho com marketing e quero subir de nível.</div>
+      </div>
+    </div>
+    <button class="btn" id="confirmBtn" disabled>Confirmar e entrar</button>
+    <div class="err" id="qualErr"></div>
+    <br>
+    <button class="back" id="backBtn" type="button">Voltar</button>
+  </section>
+
+  <!-- STEP 3: thanks -->
+  <section class="step hidden" id="thanks">
+    <div class="rocket">🚀</div>
+    <h2>Você está na órbita</h2>
+    <p>Te avisamos em primeira mão quando o Low Gravity abrir. Quem entrou pela lista tem prioridade no acesso. Enquanto isso, o jogo continua.</p>
+    <a class="ig" href="https://www.instagram.com/caio.lmss/" target="_blank" rel="noopener">
+      Acompanhar os bastidores no Instagram
+    </a>
+  </section>
+</main>
+
+<div class="proof" id="proofBar">
+  <div class="avatars">
+    <span style="background:#2b2b2b">C</span>
+    <span style="background:#5b5b5b">M</span>
+    <span style="background:#8a8a8a">P</span>
+  </div>
+  <div class="txt"><strong id="count">312</strong> já estão na lista</div>
+</div>
+
+<footer>© 2026 Low Gravity</footer>
+
+<script>
+  // ====== CONFIG ======
+  const FORMSPREE_ENDPOINT = "https://formspree.io/f/xdarnvre";
+  // ====================
+
+  const step1 = document.getElementById('step1');
+  const step2 = document.getElementById('step2');
+  const thanks = document.getElementById('thanks');
+  const proofBar = document.getElementById('proofBar');
+
+  const emailForm = document.getElementById('emailForm');
+  const emailInput = document.getElementById('email');
+  const emailErr = document.getElementById('emailErr');
+
+  const choices = document.querySelectorAll('.choice');
+  const confirmBtn = document.getElementById('confirmBtn');
+  const backBtn = document.getElementById('backBtn');
+  const qualErr = document.getElementById('qualErr');
+
+  let userEmail = "";
+  let userType = "";
+
+  function validEmail(v){return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);}
+
+  // STEP 1 -> STEP 2
+  emailForm.addEventListener('submit', function(e){
+    e.preventDefault();
+    emailErr.textContent = "";
+    const v = emailInput.value.trim();
+    if(!validEmail(v)){
+      emailErr.textContent = "Digite um email válido pra continuar.";
+      return;
+    }
+    userEmail = v;
+    step1.classList.add('hidden');
+    step2.classList.remove('hidden');
+  });
+
+  // choice selection
+  choices.forEach(c=>{
+    const pick = ()=>{
+      choices.forEach(x=>x.classList.remove('active'));
+      c.classList.add('active');
+      userType = c.dataset.value;
+      confirmBtn.disabled = false;
+      qualErr.textContent = "";
+    };
+    c.addEventListener('click', pick);
+    c.addEventListener('keydown', e=>{ if(e.key==='Enter'||e.key===' '){e.preventDefault();pick();} });
+  });
+
+  // back
+  backBtn.addEventListener('click', ()=>{
+    step2.classList.add('hidden');
+    step1.classList.remove('hidden');
+  });
+
+  // STEP 2 -> submit -> THANKS
+  confirmBtn.addEventListener('click', async ()=>{
+    if(!userType){ qualErr.textContent = "Escolha uma opção pra continuar."; return; }
+    confirmBtn.disabled = true;
+    confirmBtn.textContent = "Enviando...";
+    qualErr.textContent = "";
+
+    try{
+      const res = await fetch(FORMSPREE_ENDPOINT, {
+        method:'POST',
+        headers:{'Content-Type':'application/json','Accept':'application/json'},
+        body: JSON.stringify({
+          email: userEmail,
+          perfil: userType,
+          origem: 'landing-low-gravity',
+          _subject: 'Nova inscrição na Whitelist — ' + userType
+        })
+      });
+      if(!res.ok) throw new Error('falha');
+      // sucesso
+      step2.classList.add('hidden');
+      thanks.classList.remove('hidden');
+      proofBar.classList.add('hidden');
+    }catch(err){
+      confirmBtn.disabled = false;
+      confirmBtn.textContent = "Confirmar e entrar";
+      qualErr.textContent = "Algo deu errado. Tenta de novo em instantes.";
+    }
+  });
+</script>
+</body>
+</html>
